@@ -947,7 +947,7 @@ a:focus-visible .ext-arrow {
 }
 
 /* ==========================================================================
-   Footer
+   Footer — Terukur, Rata Kiri, Tanpa Duplikasi Override
    ========================================================================== */
 .site-footer {
   background-color: var(--bg-navy);
@@ -988,6 +988,7 @@ a:focus-visible .ext-arrow {
 
 .footer-col {
   min-width: 0;
+  justify-self: start;
 }
 
 .footer-heading {
@@ -1044,18 +1045,13 @@ a:focus-visible .ext-arrow {
 @media (max-width: 640px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 1.25rem;
+    gap: 1.75rem 0.875rem;
     align-items: start;
   }
 
   .footer-brand {
     grid-column: 1 / -1;
     max-width: none;
-  }
-
-  .footer-col {
-    min-width: 0;
-    justify-self: start;
   }
 
   .footer-link {
@@ -1067,9 +1063,9 @@ a:focus-visible .ext-arrow {
 }
 
 /* ==========================================================================
-   State 2: Tablet & Small Laptop (>= 40rem / 640px)
+   State 2: Tablet & Small Laptop (641px – 959px)
    ========================================================================== */
-@media (min-width: 40rem) {
+@media (min-width: 40.0625rem) {
   .ecosystem-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 2.5rem;
@@ -1088,13 +1084,10 @@ a:focus-visible .ext-arrow {
   }
 
   .footer-grid {
-    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 180px) auto;
     column-gap: 2rem;
     align-items: start;
-  }
-
-  .footer-col {
-    justify-self: start;
+    justify-content: space-between;
   }
 }
 
@@ -1152,9 +1145,10 @@ a:focus-visible .ext-arrow {
   }
 
   .footer-grid {
-    grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(11rem, 1fr));
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 180px) auto;
+    column-gap: clamp(2rem, 4vw, 3.5rem);
     align-items: start;
+    justify-content: space-between;
   }
 }
 
