@@ -1039,6 +1039,34 @@ a:focus-visible .ext-arrow {
 }
 
 /* ==========================================================================
+   Mobile Footer Links (<= 640px: 2-Column Side-by-Side Nav, Left-Aligned)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+    align-items: start;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .footer-col {
+    min-width: 0;
+    justify-self: start;
+  }
+
+  .footer-link {
+    min-width: 0;
+    width: 100%;
+    padding-right: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================================================
    State 2: Tablet & Small Laptop (>= 40rem / 640px)
    ========================================================================== */
 @media (min-width: 40rem) {
