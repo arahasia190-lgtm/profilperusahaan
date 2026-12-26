@@ -10,7 +10,7 @@
 
   // Peta seksi yang tidak punya item menu sendiri ke menu induknya
   const sectionToNavHref = {
-    ekosistem: "#bidang-usaha",
+    
   };
 
   if (yearEl) {
@@ -156,7 +156,44 @@
     });
   });
 
-  // 4. Scroll Reveal (One-Shot)
+  // 4. Tab Interaktif Penjelajah Ekosistem (Seksi 01)
+  const ecoTabs = Array.from(document.querySelectorAll(".eco-tab"));
+  const ecoPanels = Array.from(document.querySelectorAll(".eco-panel"));
+
+  function activateEcoTab(selectedTab) {
+    const targetPanelId = selectedTab.getAttribute("aria-controls");
+
+    ecoTabs.forEach(function (tab) {
+      const isSelected = tab === selectedTab;
+      tab.classList.toggle("is-selected", isSelected);
+      tab.setAttribute("aria-selected", String(isSelected));
+    });
+
+    ecoPanels.forEach(function (panel) {
+      const isMatch = panel.id === targetPanelId;
+      panel.classList.toggle("is-active", isMatch);
+      panel.hidden = !isMatch;
+    });
+  }
+
+  ecoTabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      activateEcoTab(tab);
+    });
+
+    tab.addEventListener("keydown", function (event) {
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % ecoTabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + ecoTabs.length) % ecoTabs.length;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        ecoTabs[nextIndex].focus();
+        activateEcoTab(ecoTabs[nextIndex]);
+      }
+    });
+  });
+
+  // 5. Scroll Reveal (One-Shot)
   const revealItems = Array.from(document.querySelectorAll(".reveal"));
   if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
     revealItems.forEach(function (el) {
@@ -179,7 +216,7 @@
     });
   }
 
-  // 5. Tombol Salin Kontak (Email & WhatsApp)
+  // 6. Tombol Salin Kontak (Email & WhatsApp)
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     let resetTimer = null;
 
